@@ -286,7 +286,9 @@
       { id: "p-3", order_number: 3, name: "Kafilah Al-Muttaqin", dusun_name: "Dusun Kadisono", description: "Parade obor, kaligrafi bercahaya, dan kekompakan barisan syiar." },
       { id: "p-4", order_number: 4, name: "Kafilah Baitussalam", dusun_name: "Dusun Somokaton", description: "Harmoni takbir modern berpadu nuansa hijau zamrud dan emas." },
     ];
-
+    const GOOGLE_SCRIPT_URL =[
+       { https://script.google.com/macros/s/AKfycbxlz0Oq7FbBBZA1QGZLssqntiBW78yikKUZIsRmVqA-AWwET1hSBLAVLuEX4Ya9Ft7r/exec },
+    ];
     let siteSettings = { ...DEFAULT_SETTINGS };
     let participants = [...DEFAULT_PARTICIPANTS];
     let isVotingOpen = true;
@@ -400,6 +402,52 @@
       const p = participants.find((item) => String(item.id) === String(pId)) || participants[0];
 
       const votes = readLocal(STORAGE_KEYS.votes, []);
+      const GOOGLE_SCRIPT_URL = "TEMPEL_URL_WEB_APP_KAMU_DI_SINI";
+
+async function handleVoteSubmit(e) {
+  e.preventDefault();
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+  const fullName = document.getElementById("voter-name").value.trim();
+  const address = document.getElementById("voter-address").value.trim();
+  const pId = document.getElementById("participant-select").value;
+  const p = participants.find((item) => String(item.id) === String(pId)) || participants[0];
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Mengirim suara...";
+
+  const payload = {
+    full_name: fullName,
+    address: address,
+    participant_id: p.id,
+    participant_name: p.name,
+    dusun_name: p.dusun_name,
+  };
+
+  try {
+    // Pakai text/plain agar browser tidak terkena error CORS preflight
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+    });
+
+    document.getElementById("success-name").textContent = fullName;
+    document.getElementById("success-address").textContent = address;
+    document.getElementById("success-choice").textContent = `${p.name} (${p.dusun_name})`;
+
+    e.target.reset();
+    document.getElementById("vote-form").classList.add("hidden");
+    document.getElementById("vote-success").classList.remove("hidden");
+    document.getElementById("modal-title").textContent = "Suara Tercatat";
+  } catch (err) {
+    alert("Gagal mengirim suara. Periksa koneksi internet lalu coba lagi.");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Kirim Suara";
+  }
+}
+
       votes.push({
         full_name: fullName,
         address: address,
