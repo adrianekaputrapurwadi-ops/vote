@@ -7,49 +7,18 @@
   <title>Dashboard Admin — Karnaval Gema Takbir Idul Fitri 1448 H | AMM Tegaltirto</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            emerald: {
-              950: "#022c22",
-              900: "#064e3b",
-              800: "#065f46",
-              700: "#047857",
-              600: "#059669",
-              500: "#10b981",
-              400: "#34d399",
-              300: "#6ee7b7",
-            },
-            navy: {
-              950: "#070e1b",
-              900: "#0b1528",
-              800: "#11203d",
-              700: "#1a2f57",
-              600: "#244073",
-            },
-            gold: {
-              100: "#fcf3cf",
-              200: "#f9e79f",
-              300: "#f4d03f",
-              400: "#e5c158",
-              500: "#d4af37",
-              600: "#b89022",
-              700: "#8c6b14",
-            },
-            ivory: {
-              50: "#fefefe",
-              100: "#f8faf9",
-              200: "#eef3f1",
-            },
+            emerald: { 950: "#022c22", 900: "#064e3b", 800: "#065f46", 700: "#047857", 600: "#059669", 500: "#10b981", 400: "#34d399", 300: "#6ee7b7" },
+            navy: { 950: "#070e1b", 900: "#0b1528", 800: "#11203d", 700: "#1a2f57" },
+            gold: { 100: "#fcf3cf", 200: "#f9e79f", 300: "#f4d03f", 400: "#e5c158", 500: "#d4af37", 600: "#b89022", 700: "#8c6b14" },
+            ivory: { 50: "#fefefe", 100: "#f8faf9", 200: "#eef3f1" },
           },
           fontFamily: {
             sans: ["Inter", "system-ui", "sans-serif"],
@@ -60,234 +29,103 @@
     };
   </script>
   <style>
-    body {
-      background-color: #070e1b;
-      color: #f8faf9;
-      font-family: "Inter", system-ui, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .islamic-pattern {
-      background-image:
-        radial-gradient(circle at 25% 25%, rgba(212, 175, 55, 0.06) 1.5px, transparent 0),
-        radial-gradient(circle at 75% 75%, rgba(16, 185, 129, 0.06) 1.5px, transparent 0);
-      background-size: 44px 44px;
-    }
-    .glass-panel {
-      background: linear-gradient(180deg, rgba(17, 32, 61, 0.78) 0%, rgba(11, 21, 40, 0.92) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-    }
-    .gold-btn {
-      background: linear-gradient(135deg, #f4d03f 0%, #d4af37 50%, #b89022 100%);
-      color: #070e1b;
-      box-shadow: 0 0 20px -4px rgba(212, 175, 55, 0.4);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .gold-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 28px -2px rgba(212, 175, 55, 0.6);
-    }
-    .nav-item.active {
-      background: linear-gradient(90deg, rgba(6, 95, 70, 0.85) 0%, rgba(6, 78, 59, 0.25) 100%);
-      border-left: 3px solid #d4af37;
-      color: #f9e79f;
-    }
+    body { background-color: #070e1b; color: #f8faf9; font-family: "Inter", system-ui, sans-serif; }
+    .glass-panel { background: linear-gradient(180deg, rgba(17, 32, 61, 0.78) 0%, rgba(11, 21, 40, 0.92) 100%); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.22); }
+    .gold-btn { background: linear-gradient(135deg, #f4d03f 0%, #d4af37 50%, #b89022 100%); color: #070e1b; font-weight: 700; }
+    .nav-item.active { background: linear-gradient(90deg, rgba(6, 95, 70, 0.85) 0%, rgba(6, 78, 59, 0.25) 100%); border-left: 3px solid #d4af37; color: #f9e79f; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
-    @media print {
-      body { background: #ffffff !important; color: #111827 !important; }
-      aside, header, .no-print { display: none !important; }
-      main { margin-left: 0 !important; padding: 0 !important; }
-      .glass-panel { background: #ffffff !important; border: 1px solid #d1d5db !important; color: #111827 !important; box-shadow: none !important; }
-    }
+    @media print { aside, header { display: none !important; } main { margin-left: 0 !important; padding: 0 !important; } body { background: #fff !important; color: #111 !important; } }
   </style>
 </head>
-<body class="islamic-pattern min-h-screen flex">
-
-  <!-- Backdrop Mobile -->
+<body class="min-h-screen flex">
   <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/65 z-30 hidden lg:hidden"></div>
 
-  <!-- ==================== SIDEBAR ==================== -->
-  <aside
-    id="sidebar"
-    class="fixed inset-y-0 left-0 z-40 w-72 bg-navy-950/98 border-r border-gold-500/20 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200"
-  >
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-navy-950/98 border-r border-gold-500/20 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform">
     <div class="p-5 border-b border-gold-500/20 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-800 to-navy-900 border border-gold-500/60 flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.5 3a9 9 0 1 0 8.5 11.9 7.2 7.2 0 1 1-8.5-11.9Z"/>
-            <path d="M18.2 5.2l.65 1.32 1.45.21-1.05 1.02.25 1.45-1.3-.68-1.3.68.25-1.45-1.05-1.02 1.45-.21.65-1.32Z"/>
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <div class="font-display font-bold text-sm text-ivory-50">AMM TEGALTIRTO</div>
-          <div class="text-[11px] text-gold-400 uppercase tracking-wider font-semibold">Panel Panitia 1448 H</div>
-        </div>
+      <div>
+        <div class="font-display font-bold text-sm text-ivory-50">AMM TEGALTIRTO</div>
+        <div class="text-[11px] text-gold-400 uppercase font-semibold">Panel Panitia</div>
       </div>
-      <button onclick="toggleSidebar(false)" class="lg:hidden text-ivory-200/70 hover:text-gold-300 text-2xl leading-none px-1">&times;</button>
+      <button onclick="toggleSidebar(false)" class="lg:hidden text-2xl text-ivory-200">&times;</button>
     </div>
-
-    <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1 text-sm">
-      <button onclick="switchTab('overview')" data-tab="overview" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-ivory-200/85 hover:bg-navy-800/60 transition">
-        <span>1. Dashboard Utama</span>
-      </button>
-      <button onclick="switchTab('participants')" data-tab="participants" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-ivory-200/85 hover:bg-navy-800/60 transition">
-        <span>2. Data Peserta / Dusun</span>
-      </button>
-      <button onclick="switchTab('voters')" data-tab="voters" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-ivory-200/85 hover:bg-navy-800/60 transition">
-        <span>3. Data Pemilih</span>
-      </button>
-      <button onclick="switchTab('results')" data-tab="results" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-ivory-200/85 hover:bg-navy-800/60 transition">
-        <span>4. Hasil &amp; Data Voting</span>
-      </button>
-      <button onclick="switchTab('cms')" data-tab="cms" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-ivory-200/85 hover:bg-navy-800/60 transition">
-        <span>5. Pengaturan Website (CMS)</span>
-      </button>
-      <button onclick="switchTab('voting-settings')" data-tab="voting-settings" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-ivory-200/85 hover:bg-navy-800/60 transition">
-        <span>6. Pengaturan Voting</span>
-      </button>
-      <button onclick="switchTab('logs')" data-tab="logs" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-ivory-200/85 hover:bg-navy-800/60 transition">
-        <span>7. Log Aktivitas</span>
-      </button>
-      <button onclick="switchTab('export')" data-tab="export" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-ivory-200/85 hover:bg-navy-800/60 transition">
-        <span>8. Backup &amp; Ekspor</span>
-      </button>
+    <nav class="flex-1 py-4 px-3 space-y-1 text-sm">
+      <button onclick="switchTab('overview')" data-tab="overview" class="nav-item active w-full px-3.5 py-2.5 rounded-xl text-left">1. Dashboard &amp; Grafik</button>
+      <button onclick="switchTab('voters')" data-tab="voters" class="nav-item w-full px-3.5 py-2.5 rounded-xl text-left">2. Data Pemilih</button>
+      <button onclick="switchTab('participants')" data-tab="participants" class="nav-item w-full px-3.5 py-2.5 rounded-xl text-left">3. Kelola Peserta</button>
+      <button onclick="switchTab('cms')" data-tab="cms" class="nav-item w-full px-3.5 py-2.5 rounded-xl text-left">4. Pengaturan Website</button>
+      <button onclick="switchTab('control')" data-tab="control" class="nav-item w-full px-3.5 py-2.5 rounded-xl text-left">5. Buka / Tutup Voting</button>
     </nav>
-
-    <div class="p-4 border-t border-gold-500/20 space-y-2.5">
-      <div id="admin-mode-badge" class="rounded-xl bg-navy-900/90 border border-gold-500/25 px-3 py-2 text-[11px] text-emerald-300 font-semibold text-center">
-        Mode Pratinjau (localStorage)
-      </div>
-      <a href="index.html" class="block text-center text-xs text-ivory-200/75 hover:text-gold-300 py-1.5 rounded-xl border border-gold-500/20 transition">
-        &larr; Buka Halaman Publik
-      </a>
+    <div class="p-4 border-t border-gold-500/20">
+      <a href="index.html" class="block text-center text-xs text-gold-300 py-2 rounded-xl border border-gold-500/25">&larr; Buka Halaman Voting</a>
     </div>
   </aside>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <div class="flex-1 lg:ml-72 min-w-0 flex flex-col">
-    <header class="sticky top-0 z-20 border-b border-gold-500/20 bg-navy-950/90 backdrop-blur-md px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <button onclick="toggleSidebar(true)" aria-label="Buka sidebar" class="lg:hidden p-2 rounded-xl border border-gold-500/30 text-ivory-100 hover:bg-navy-800">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-        <div class="min-w-0">
-          <h1 id="page-title" class="font-display font-bold text-base sm:text-xl text-ivory-50 truncate">Dashboard Utama</h1>
-          <p class="text-[11px] sm:text-xs text-ivory-200/60 truncate">
-            Diperbarui: <span id="last-updated" class="text-gold-300"></span>
-          </p>
-        </div>
+  <div class="flex-1 lg:ml-64 min-w-0 flex flex-col">
+    <header class="sticky top-0 z-20 border-b border-gold-500/20 bg-navy-950/90 backdrop-blur-md px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl border border-gold-500/30">&#9776;</button>
+        <h1 id="page-title" class="font-display font-bold text-base sm:text-xl text-ivory-50">Dashboard &amp; Grafik</h1>
       </div>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <span id="topbar-status-badge" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-900/70 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Voting Aktif
-        </span>
-        <button onclick="exportResultsCSV()" class="px-3 sm:px-3.5 py-2 rounded-xl border border-gold-500/40 bg-navy-900/80 hover:bg-emerald-900/60 text-xs font-semibold text-gold-200 transition">
-          CSV
-        </button>
-        <button onclick="window.print()" class="gold-btn px-3.5 py-2 rounded-xl text-xs font-display font-bold hidden sm:inline-flex">
-          Cetak
-        </button>
+      <div class="flex gap-2">
+        <button onclick="exportVotersCSV()" class="px-3 py-2 rounded-xl border border-gold-500/40 bg-navy-900 text-xs font-semibold text-gold-200">Ekspor Pemilih CSV</button>
+        <button onclick="window.print()" class="gold-btn px-3 py-2 rounded-xl text-xs hidden sm:inline-flex">Cetak</button>
       </div>
     </header>
 
-    <main class="p-4 sm:p-6 lg:p-8 space-y-6 flex-1">
-      <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <main class="p-4 sm:p-6 space-y-6 flex-1">
+      <!-- OVERVIEW -->
       <section id="tab-overview" class="tab-panel space-y-6">
-        <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-          <div class="glass-panel rounded-2xl p-4 sm:p-5">
-            <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gold-400">Total Suara</div>
-            <div class="mt-2 font-display font-extrabold text-2xl sm:text-3xl text-ivory-50 tabular-nums" id="kpi-total-votes">0</div>
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="glass-panel rounded-2xl p-5">
+            <div class="text-xs text-gold-400 uppercase font-semibold">Total Suara Masuk</div>
+            <div id="kpi-total-votes" class="mt-2 font-display font-extrabold text-3xl text-ivory-50 tabular-nums">0</div>
           </div>
-          <div class="glass-panel rounded-2xl p-4 sm:p-5">
-            <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gold-400">Pemilih Terverifikasi</div>
-            <div class="mt-2 font-display font-extrabold text-2xl sm:text-3xl text-ivory-50 tabular-nums" id="kpi-verified-voters">0</div>
+          <div class="glass-panel rounded-2xl p-5">
+            <div class="text-xs text-gold-400 uppercase font-semibold">Peserta Aktif</div>
+            <div id="kpi-total-participants" class="mt-2 font-display font-extrabold text-3xl text-ivory-50 tabular-nums">0</div>
           </div>
-          <div class="glass-panel rounded-2xl p-4 sm:p-5">
-            <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gold-400">Peserta Aktif</div>
-            <div class="mt-2 font-display font-extrabold text-2xl sm:text-3xl text-ivory-50 tabular-nums" id="kpi-total-participants">0</div>
-          </div>
-          <div class="glass-panel rounded-2xl p-4 sm:p-5">
-            <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gold-400">Status Voting</div>
-            <div class="mt-2 font-display font-extrabold text-xl sm:text-2xl text-emerald-300" id="kpi-status-text">AKTIF</div>
+          <div class="glass-panel rounded-2xl p-5 col-span-2 lg:col-span-1">
+            <div class="text-xs text-gold-400 uppercase font-semibold">Status Voting</div>
+            <div id="kpi-status-text" class="mt-2 font-display font-extrabold text-2xl text-emerald-300">AKTIF</div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
-          <div class="glass-panel rounded-3xl p-5 sm:p-6 xl:col-span-2">
-            <h2 class="font-display font-bold text-base sm:text-lg text-ivory-50 mb-4">Grafik Perolehan Suara per Dusun</h2>
-            <div class="h-64 sm:h-72">
-              <canvas id="barVotesChart"></canvas>
-            </div>
+          <div class="glass-panel rounded-3xl p-5 xl:col-span-2">
+            <h2 class="font-display font-bold text-base mb-4">Perolehan Suara per Dusun</h2>
+            <div class="h-64"><canvas id="barChart"></canvas></div>
           </div>
-          <div class="glass-panel rounded-3xl p-5 sm:p-6">
-            <h2 class="font-display font-bold text-base sm:text-lg text-ivory-50 mb-4">Proporsi Suara (%)</h2>
-            <div class="h-64 sm:h-72 flex items-center justify-center">
-              <canvas id="doughnutVotesChart"></canvas>
-            </div>
+          <div class="glass-panel rounded-3xl p-5">
+            <h2 class="font-display font-bold text-base mb-4">Persentase (%)</h2>
+            <div class="h-64"><canvas id="pieChart"></canvas></div>
           </div>
         </div>
 
-        <div class="glass-panel rounded-3xl p-5 sm:p-6 overflow-hidden">
-          <h2 class="font-display font-bold text-base sm:text-lg text-ivory-50 mb-4">Peringkat Peserta</h2>
-          <div class="overflow-x-auto -mx-5 px-5 sm:mx-0 sm:px-0">
-            <table class="w-full text-sm text-left min-w-[540px]">
-              <thead>
-                <tr class="border-b border-gold-500/20 text-xs uppercase tracking-wider text-gold-400">
-                  <th class="py-3 pr-3">Rank</th>
-                  <th class="py-3 pr-3">No.</th>
-                  <th class="py-3 pr-3">Kafilah / Dusun</th>
-                  <th class="py-3 pr-3 text-right">Suara</th>
-                  <th class="py-3 pr-3 text-right">%</th>
-                  <th class="py-3 min-w-[140px]">Progres</th>
-                </tr>
-              </thead>
+        <div class="glass-panel rounded-3xl p-5 overflow-hidden">
+          <h2 class="font-display font-bold text-base mb-4">Peringkat Sementara</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left min-w-[440px]">
+              <thead><tr class="border-b border-gold-500/20 text-xs text-gold-400 uppercase"><th class="py-2 pr-3">Rank</th><th class="py-2 pr-3">Kafilah / Dusun</th><th class="py-2 pr-3 text-right">Suara</th><th class="py-2 text-right">%</th></tr></thead>
               <tbody id="ranking-tbody" class="divide-y divide-navy-700/60"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 2: PESERTA ==================== -->
-      <section id="tab-participants" class="tab-panel hidden space-y-6">
-        <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
-          <div>
-            <h2 class="font-display font-bold text-lg sm:text-xl text-ivory-50">Kelola Data Peserta / Dusun</h2>
-            <p class="text-xs text-ivory-200/65 mt-1">Tambah atau hapus kafilah; perubahan langsung tampil di index.html</p>
-          </div>
-          <form onsubmit="addParticipant(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-navy-950/60 p-4 rounded-2xl border border-gold-500/20">
-            <input type="text" id="new-p-name" required placeholder="Nama Kafilah (cth: Kafilah Al-Huda)" class="rounded-xl bg-navy-950 border border-gold-500/30 px-3.5 py-2.5 text-sm text-ivory-50" />
-            <input type="text" id="new-p-dusun" required placeholder="Dusun (cth: Dusun Klodangan)" class="rounded-xl bg-navy-950 border border-gold-500/30 px-3.5 py-2.5 text-sm text-ivory-50" />
-            <button type="submit" class="gold-btn rounded-xl py-2.5 text-sm font-display font-bold">+ Tambah Peserta</button>
-            <input type="text" id="new-p-desc" placeholder="Deskripsi singkat kafilah (opsional)" class="sm:col-span-3 rounded-xl bg-navy-950 border border-gold-500/30 px-3.5 py-2.5 text-sm text-ivory-50" />
-          </form>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="admin-participants-list"></div>
-        </div>
-      </section>
-
-      <!-- ==================== TAB 3: DATA PEMILIH ==================== -->
+      <!-- DATA PEMILIH (NAMA, ALAMAT, PILIHAN) -->
       <section id="tab-voters" class="tab-panel hidden">
-        <div class="glass-panel rounded-3xl p-5 sm:p-6">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-            <h2 class="font-display font-bold text-lg sm:text-xl text-ivory-50">Data Pemilih</h2>
-            <input
-              type="text"
-              id="voter-search"
-              oninput="renderVotersTable()"
-              placeholder="Cari nama, email, dusun..."
-              class="rounded-xl bg-navy-950/90 border border-gold-500/30 px-3.5 py-2 text-xs text-ivory-50 placeholder-ivory-200/40"
-            />
+        <div class="glass-panel rounded-3xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 class="font-display font-bold text-lg">Data Pemilih (Nama, Alamat &amp; Pilihan)</h2>
+            <input id="voter-search" oninput="renderVoters()" placeholder="Cari nama, alamat, pilihan..." class="rounded-xl bg-navy-950 border border-gold-500/30 px-3.5 py-2 text-xs text-ivory-50" />
           </div>
-          <div class="overflow-x-auto -mx-5 px-5 sm:mx-0 sm:px-0">
-            <table class="w-full text-sm text-left min-w-[500px]">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left min-w-[560px]">
               <thead>
-                <tr class="border-b border-gold-500/20 text-xs uppercase tracking-wider text-gold-400">
+                <tr class="border-b border-gold-500/20 text-xs text-gold-400 uppercase">
                   <th class="py-3 pr-4">Nama Lengkap</th>
-                  <th class="py-3 pr-4">Email</th>
-                  <th class="py-3 pr-4">Padukuhan Asal</th>
+                  <th class="py-3 pr-4">Alamat</th>
+                  <th class="py-3 pr-4">Pilihan</th>
                   <th class="py-3">Waktu</th>
                 </tr>
               </thead>
@@ -297,427 +135,207 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 4: HASIL ==================== -->
-      <section id="tab-results" class="tab-panel hidden">
-        <div class="glass-panel rounded-3xl p-5 sm:p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-            <h2 class="font-display font-bold text-lg sm:text-xl text-ivory-50">Rekapitulasi Hasil Voting</h2>
-            <div class="flex gap-2">
-              <button onclick="exportResultsCSV()" class="px-4 py-2 rounded-xl border border-gold-500/40 bg-navy-900 text-xs font-semibold text-gold-200">Unduh CSV</button>
-              <button onclick="window.print()" class="gold-btn px-4 py-2 rounded-xl text-xs font-display font-bold">Cetak / PDF</button>
-            </div>
-          </div>
-          <div class="overflow-x-auto -mx-5 px-5 sm:mx-0 sm:px-0">
-            <table class="w-full text-sm text-left min-w-[480px]">
-              <thead>
-                <tr class="border-b border-gold-500/20 text-xs uppercase tracking-wider text-gold-400">
-                  <th class="py-3 pr-4">Rank</th>
-                  <th class="py-3 pr-4">Kafilah</th>
-                  <th class="py-3 pr-4">Dusun</th>
-                  <th class="py-3 pr-4 text-right">Suara</th>
-                  <th class="py-3 text-right">%</th>
-                </tr>
-              </thead>
-              <tbody id="detailed-results-tbody" class="divide-y divide-navy-700/60"></tbody>
-            </table>
-          </div>
+      <!-- KELOLA PESERTA -->
+      <section id="tab-participants" class="tab-panel hidden">
+        <div class="glass-panel rounded-3xl p-5 space-y-5">
+          <h2 class="font-display font-bold text-lg">Kelola Peserta / Dusun</h2>
+          <form onsubmit="addParticipant(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-navy-950/60 p-4 rounded-2xl border border-gold-500/20">
+            <input id="new-p-name" required placeholder="Nama Kafilah" class="rounded-xl bg-navy-950 border border-gold-500/30 px-3.5 py-2.5 text-sm text-ivory-50" />
+            <input id="new-p-dusun" required placeholder="Nama Dusun" class="rounded-xl bg-navy-950 border border-gold-500/30 px-3.5 py-2.5 text-sm text-ivory-50" />
+            <button type="submit" class="gold-btn rounded-xl py-2.5 text-sm">+ Tambah</button>
+          </form>
+          <div id="participants-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 5: CMS ==================== -->
+      <!-- CMS -->
       <section id="tab-cms" class="tab-panel hidden">
-        <form onsubmit="saveCMS(event)" class="glass-panel rounded-3xl p-5 sm:p-6 max-w-3xl space-y-4">
-          <div>
-            <h2 class="font-display font-bold text-lg sm:text-xl text-ivory-50">Pengaturan Website (CMS)</h2>
-            <p class="text-xs text-ivory-200/65 mt-1">Perubahan tersimpan dan langsung mengubah tampilan index.html</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-gold-300 uppercase mb-1.5">Judul Kegiatan</label>
-              <input id="cms-title" type="text" required class="w-full rounded-xl bg-navy-950/90 border border-gold-500/30 px-4 py-2.5 text-ivory-50" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-gold-300 uppercase mb-1.5">Nama Penyelenggara</label>
-              <input id="cms-organizer" type="text" required class="w-full rounded-xl bg-navy-950/90 border border-gold-500/30 px-4 py-2.5 text-ivory-50" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-gold-300 uppercase mb-1.5">Tautan Instagram</label>
-              <input id="cms-ig" type="url" class="w-full rounded-xl bg-navy-950/90 border border-gold-500/30 px-4 py-2.5 text-ivory-50" />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-gold-300 uppercase mb-1.5">Slogan</label>
-              <textarea id="cms-slogan" rows="2" class="w-full rounded-xl bg-navy-950/90 border border-gold-500/30 px-4 py-2.5 text-ivory-50"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-gold-300 uppercase mb-1.5">Waktu Pelaksanaan</label>
-              <input id="cms-date" type="text" class="w-full rounded-xl bg-navy-950/90 border border-gold-500/30 px-4 py-2.5 text-ivory-50" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-gold-300 uppercase mb-1.5">Lokasi</label>
-              <input id="cms-location" type="text" class="w-full rounded-xl bg-navy-950/90 border border-gold-500/30 px-4 py-2.5 text-ivory-50" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-gold-300 uppercase mb-1.5">Warna Utama</label>
-              <input id="cms-primary" type="color" class="w-full h-11 rounded-xl bg-navy-950 border border-gold-500/30 p-1 cursor-pointer" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-gold-300 uppercase mb-1.5">Warna Aksen</label>
-              <input id="cms-accent" type="color" class="w-full h-11 rounded-xl bg-navy-950 border border-gold-500/30 p-1 cursor-pointer" />
-            </div>
-          </div>
-          <div class="flex items-center gap-3 pt-2">
-            <button type="submit" class="gold-btn px-6 py-3 rounded-xl text-sm font-display font-bold">Simpan Perubahan CMS</button>
-            <span id="cms-saved-msg" class="text-xs text-emerald-400 font-semibold hidden">Tersimpan!</span>
-          </div>
+        <form onsubmit="saveCMS(event)" class="glass-panel rounded-3xl p-5 max-w-2xl space-y-4">
+          <h2 class="font-display font-bold text-lg">Pengaturan Website</h2>
+          <input id="cms-title" required placeholder="Judul Kegiatan" class="w-full rounded-xl bg-navy-950 border border-gold-500/30 px-4 py-2.5 text-sm text-ivory-50" />
+          <input id="cms-organizer" required placeholder="Penyelenggara" class="w-full rounded-xl bg-navy-950 border border-gold-500/30 px-4 py-2.5 text-sm text-ivory-50" />
+          <textarea id="cms-slogan" rows="2" placeholder="Slogan" class="w-full rounded-xl bg-navy-950 border border-gold-500/30 px-4 py-2.5 text-sm text-ivory-50"></textarea>
+          <button type="submit" class="gold-btn px-6 py-2.5 rounded-xl text-sm">Simpan Pengaturan</button>
+          <span id="cms-saved" class="hidden text-xs text-emerald-400 ml-2">Tersimpan!</span>
         </form>
       </section>
 
-      <!-- ==================== TAB 6: PENGATURAN VOTING ==================== -->
-      <section id="tab-voting-settings" class="tab-panel hidden">
-        <div class="glass-panel rounded-3xl p-5 sm:p-6 max-w-2xl space-y-5">
-          <h2 class="font-display font-bold text-lg sm:text-xl text-ivory-50">Kontrol Buka / Tutup Voting</h2>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-navy-950/80 border border-gold-500/25 p-4">
-            <div>
-              <div class="font-display font-bold text-ivory-50">Status Sesi Voting</div>
-              <div class="text-xs text-ivory-200/65 mt-0.5">Langsung berlaku pada halaman publik index.html</div>
-            </div>
-            <button id="toggle-voting-btn" onclick="toggleVotingStatus()" class="px-5 py-2.5 rounded-full text-xs font-display font-bold bg-rose-600 text-white hover:bg-rose-500 transition">
-              TUTUP VOTING
-            </button>
+      <!-- KONTROL VOTING -->
+      <section id="tab-control" class="tab-panel hidden">
+        <div class="glass-panel rounded-3xl p-5 max-w-xl flex items-center justify-between gap-4">
+          <div>
+            <div class="font-display font-bold">Status Sesi Voting</div>
+            <div class="text-xs text-ivory-200/65">Berlaku langsung pada index.html</div>
           </div>
-        </div>
-      </section>
-
-      <!-- ==================== TAB 7: LOG ==================== -->
-      <section id="tab-logs" class="tab-panel hidden">
-        <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
-          <h2 class="font-display font-bold text-lg sm:text-xl text-ivory-50">Log Aktivitas Panitia</h2>
-          <div class="space-y-3 text-sm" id="activity-logs-list"></div>
-        </div>
-      </section>
-
-      <!-- ==================== TAB 8: EKSPOR ==================== -->
-      <section id="tab-export" class="tab-panel hidden">
-        <div class="glass-panel rounded-3xl p-5 sm:p-6 max-w-2xl space-y-4">
-          <h2 class="font-display font-bold text-lg sm:text-xl text-ivory-50">Backup &amp; Ekspor Data</h2>
-          <p class="text-sm text-ivory-200/75">Unduh hasil voting ke format CSV (bisa dibuka di Excel) atau cetak laporan PDF.</p>
-          <div class="flex flex-wrap gap-3">
-            <button onclick="exportResultsCSV()" class="gold-btn px-5 py-3 rounded-xl text-sm font-display font-bold">Ekspor CSV / Excel</button>
-            <button onclick="window.print()" class="px-5 py-3 rounded-xl border border-gold-500/40 bg-navy-900 text-sm font-semibold text-gold-200">Cetak / Simpan PDF</button>
-          </div>
+          <button id="toggle-voting-btn" onclick="toggleVoting()" class="px-5 py-2.5 rounded-full text-xs font-bold bg-rose-600 text-white">TUTUP VOTING</button>
         </div>
       </section>
     </main>
   </div>
 
   <script>
-    // =========================================================================
-    // KONFIGURASI ONLINE SUPABASE (samakan dengan index.html jika sudah online)
-    // =========================================================================
-    const SUPABASE_CONFIG = {
-      url: "",
-      anonKey: "",
-    };
-
-    const STORAGE_KEYS = {
+    const KEYS = {
       settings: "amm_cms_settings_v1",
       participants: "amm_participants_v1",
       votes: "amm_votes_local_v1",
       votingOpen: "amm_voting_open_v1",
     };
 
-    const DEFAULT_SETTINGS = {
-      event_title: "KARNAVAL GEMA TAKBIR IDUL FITRI 1448 H",
-      organizer_name: "AMM TEGALTIRTO",
-      slogan: "Menyambut Hari Kemenangan dengan Syiar, Kreativitas, dan Ukhuwah. Dukung kafilah atau dusun favorit Anda secara resmi, aman, dan transparan melalui verifikasi email satu suara.",
-      instagram_url: "https://instagram.com/ammtegaltirto",
-      primary_color: "#064e3b",
-      accent_color: "#d4af37",
-      event_date_label: "Malam 1 Syawal 1448 H",
-      event_location: "Tegaltirto, Berbah, Sleman",
-    };
-
     const DEFAULT_PARTICIPANTS = [
-      { id: "p-1", order_number: 1, name: "Kafilah Al-Ikhlas", dusun_name: "Dusun Tlogowono", description: "Menampilkan gema takbir kreatif dan maskot Islami.", votes: 342 },
-      { id: "p-2", order_number: 2, name: "Kafilah An-Nur", dusun_name: "Dusun Kaliajir", description: "Kreasi lampion arsitektur masjid.", votes: 289 },
-      { id: "p-3", order_number: 3, name: "Kafilah Al-Muttaqin", dusun_name: "Dusun Kadisono", description: "Parade obor dan kaligrafi bercahaya.", votes: 231 },
-      { id: "p-4", order_number: 4, name: "Kafilah Baitussalam", dusun_name: "Dusun Somokaton", description: "Harmoni takbir modern bernuansa zamrud.", votes: 198 },
+      { id: "p-1", order_number: 1, name: "Kafilah Al-Ikhlas", dusun_name: "Dusun Tlogowono", description: "Menampilkan gema takbir kreatif dan maskot Islami bernuansa cahaya malam kemenangan." },
+      { id: "p-2", order_number: 2, name: "Kafilah An-Nur", dusun_name: "Dusun Kaliajir", description: "Kreasi lampion arsitektur masjid dengan tabuhan bedug tradisional." },
+      { id: "p-3", order_number: 3, name: "Kafilah Al-Muttaqin", dusun_name: "Dusun Kadisono", description: "Parade obor, kaligrafi bercahaya, dan kekompakan barisan syiar." },
+      { id: "p-4", order_number: 4, name: "Kafilah Baitussalam", dusun_name: "Dusun Somokaton", description: "Harmoni takbir modern berpadu nuansa hijau zamrud dan emas." },
     ];
 
-    const isSupabaseOnline = Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && window.supabase);
-    let siteSettings = readLocal(STORAGE_KEYS.settings, { ...DEFAULT_SETTINGS });
-    let participants = readLocal(STORAGE_KEYS.participants, [...DEFAULT_PARTICIPANTS]);
-    let isVotingOpen = Boolean(readLocal(STORAGE_KEYS.votingOpen, true));
-    let barChartInstance = null;
-    let doughnutChartInstance = null;
+    let barChart = null, pieChart = null;
 
-    const activityLogs = [
-      { time: "Hari ini", action: "Panel admin aktif & siap digunakan di Mobile/PC" },
-    ];
-
-    function readLocal(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function getVotesMerged() {
-      const localVotes = readLocal(STORAGE_KEYS.votes, []);
-      return participants.map((p) => {
-        const extra = localVotes.filter((v) => String(v.participant_id) === String(p.id)).length;
-        return { ...p, total_votes: (Number(p.votes) || 0) + extra };
-      });
-    }
-
-    function getSortedResults() {
-      const merged = getVotesMerged();
-      const total = merged.reduce((sum, p) => sum + p.total_votes, 0);
-      return merged
-        .sort((a, b) => b.total_votes - a.total_votes)
-        .map((p, i) => ({
-          ...p,
-          rank: i + 1,
-          pct: total > 0 ? ((p.total_votes / total) * 100).toFixed(2) : "0.00",
-        }));
-    }
+    function readLocal(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } }
+    function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
     function renderAll() {
-      const ranked = getSortedResults();
-      const totalVotes = ranked.reduce((sum, r) => sum + r.total_votes, 0);
+      const participants = readLocal(KEYS.participants, DEFAULT_PARTICIPANTS);
+      const votes = readLocal(KEYS.votes, []);
+      const isOpen = Boolean(readLocal(KEYS.votingOpen, true));
+      const settings = readLocal(KEYS.settings, {});
 
-      document.getElementById("kpi-total-votes").textContent = totalVotes.toLocaleString("id-ID");
-      document.getElementById("kpi-verified-voters").textContent = totalVotes.toLocaleString("id-ID");
+      const counts = participants.map((p) => ({
+        ...p,
+        total_votes: votes.filter((v) => String(v.participant_id) === String(p.id)).length,
+      }));
+      const totalAll = counts.reduce((s, p) => s + p.total_votes, 0);
+      const ranked = [...counts].sort((a, b) => b.total_votes - a.total_votes).map((p, i) => ({
+        ...p, rank: i + 1, pct: totalAll > 0 ? ((p.total_votes / totalAll) * 100).toFixed(1) : "0.0",
+      }));
+
+      document.getElementById("kpi-total-votes").textContent = totalAll;
       document.getElementById("kpi-total-participants").textContent = participants.length;
-      document.getElementById("last-updated").textContent = new Date().toLocaleString("id-ID", {
-        day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
-      }) + " WIB";
-
-      document.getElementById("admin-mode-badge").textContent = isSupabaseOnline
-        ? "Terhubung Online (Supabase)"
-        : "Mode Pratinjau (localStorage)";
-
-      updateVotingStatusUI();
+      const st = document.getElementById("kpi-status-text");
+      const btn = document.getElementById("toggle-voting-btn");
+      st.textContent = isOpen ? "AKTIF" : "DITUTUP";
+      st.className = "mt-2 font-display font-extrabold text-2xl " + (isOpen ? "text-emerald-300" : "text-rose-400");
+      btn.textContent = isOpen ? "TUTUP VOTING" : "BUKA VOTING";
+      btn.className = "px-5 py-2.5 rounded-full text-xs font-bold text-white " + (isOpen ? "bg-rose-600" : "bg-emerald-600");
 
       document.getElementById("ranking-tbody").innerHTML = ranked.map((r) => `
-        <tr class="hover:bg-navy-800/40 transition">
-          <td class="py-3 pr-3 font-display font-bold text-gold-300">#${r.rank}</td>
-          <td class="py-3 pr-3 text-ivory-200/80">${String(r.order_number || 0).padStart(2, "0")}</td>
-          <td class="py-3 pr-3">
-            <div class="font-semibold text-ivory-50">${escapeHtml(r.name)}</div>
-            <div class="text-xs text-emerald-400">${escapeHtml(r.dusun_name)}</div>
-          </td>
-          <td class="py-3 pr-3 text-right font-display font-bold text-ivory-50 tabular-nums">${r.total_votes.toLocaleString("id-ID")}</td>
-          <td class="py-3 pr-3 text-right font-semibold text-gold-300 tabular-nums">${r.pct}%</td>
-          <td class="py-3">
-            <div class="w-full h-2.5 rounded-full bg-navy-950 overflow-hidden border border-gold-500/20">
-              <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-gold-400" style="width:${r.pct}%"></div>
-            </div>
-          </td>
-        </tr>`).join("");
+        <tr><td class="py-2.5 pr-3 font-bold text-gold-300">#${r.rank}</td>
+        <td class="py-2.5 pr-3"><div class="font-semibold">${esc(r.name)}</div><div class="text-xs text-emerald-400">${esc(r.dusun_name)}</div></td>
+        <td class="py-2.5 pr-3 text-right font-bold tabular-nums">${r.total_votes}</td>
+        <td class="py-2.5 text-right text-gold-300 tabular-nums">${r.pct}%</td></tr>`).join("");
 
-      document.getElementById("detailed-results-tbody").innerHTML = ranked.map((r) => `
-        <tr class="hover:bg-navy-800/40 transition">
-          <td class="py-3 pr-4 font-display font-bold text-gold-300">#${r.rank}</td>
-          <td class="py-3 pr-4 font-semibold text-ivory-50">${escapeHtml(r.name)}</td>
-          <td class="py-3 pr-4 text-emerald-400">${escapeHtml(r.dusun_name)}</td>
-          <td class="py-3 pr-4 text-right font-display font-bold text-ivory-50 tabular-nums">${r.total_votes.toLocaleString("id-ID")}</td>
-          <td class="py-3 text-right font-semibold text-gold-300 tabular-nums">${r.pct}%</td>
-        </tr>`).join("");
-
-      document.getElementById("admin-participants-list").innerHTML = participants.map((p) => `
-        <div class="rounded-2xl bg-navy-950/75 border border-gold-500/25 p-4 flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="text-xs text-gold-400 font-bold">No. Urut ${String(p.order_number || 0).padStart(2, "0")}</div>
-            <div class="font-display font-bold text-ivory-50 truncate">${escapeHtml(p.name)}</div>
-            <div class="text-xs text-emerald-400 truncate">${escapeHtml(p.dusun_name)}</div>
-          </div>
-          <button onclick="deleteParticipant('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-950/80 border border-rose-500/30 text-rose-300 text-xs hover:bg-rose-900 transition shrink-0">
-            Hapus
-          </button>
+      document.getElementById("participants-list").innerHTML = participants.map((p) => `
+        <div class="rounded-2xl bg-navy-950/75 border border-gold-500/25 p-4 flex items-center justify-between gap-2">
+          <div><div class="font-bold text-sm">${esc(p.name)}</div><div class="text-xs text-emerald-400">${esc(p.dusun_name)}</div></div>
+          <button onclick="deleteParticipant('${esc(p.id)}')" class="px-3 py-1 rounded-lg bg-rose-950 text-rose-300 text-xs">Hapus</button>
         </div>`).join("");
 
-      document.getElementById("activity-logs-list").innerHTML = activityLogs.map((l) => `
-        <div class="rounded-2xl bg-navy-950/70 border border-gold-500/20 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <span class="text-ivory-50">${escapeHtml(l.action)}</span>
-          <span class="text-xs text-ivory-200/60">${escapeHtml(l.time)}</span>
-        </div>`).join("");
+      document.getElementById("cms-title").value = settings.event_title || "KARNAVAL GEMA TAKBIR IDUL FITRI 1448 H";
+      document.getElementById("cms-organizer").value = settings.organizer_name || "AMM TEGALTIRTO";
+      document.getElementById("cms-slogan").value = settings.slogan || "";
 
-      populateCMSForm();
-      renderVotersTable();
+      renderVoters();
       renderCharts(ranked);
     }
 
-    function populateCMSForm() {
-      document.getElementById("cms-title").value = siteSettings.event_title || "";
-      document.getElementById("cms-organizer").value = siteSettings.organizer_name || "";
-      document.getElementById("cms-ig").value = siteSettings.instagram_url || "";
-      document.getElementById("cms-slogan").value = siteSettings.slogan || "";
-      document.getElementById("cms-date").value = siteSettings.event_date_label || "";
-      document.getElementById("cms-location").value = siteSettings.event_location || "";
-      document.getElementById("cms-primary").value = siteSettings.primary_color || "#064e3b";
-      document.getElementById("cms-accent").value = siteSettings.accent_color || "#d4af37";
-    }
-
-    function saveCMS(e) {
-      e.preventDefault();
-      siteSettings = {
-        event_title: document.getElementById("cms-title").value.trim(),
-        organizer_name: document.getElementById("cms-organizer").value.trim(),
-        instagram_url: document.getElementById("cms-ig").value.trim(),
-        slogan: document.getElementById("cms-slogan").value.trim(),
-        event_date_label: document.getElementById("cms-date").value.trim(),
-        event_location: document.getElementById("cms-location").value.trim(),
-        primary_color: document.getElementById("cms-primary").value,
-        accent_color: document.getElementById("cms-accent").value,
-      };
-      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(siteSettings));
-      activityLogs.unshift({ time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB", action: "Menyimpan perubahan CMS Website" });
-      const msg = document.getElementById("cms-saved-msg");
-      msg.classList.remove("hidden");
-      setTimeout(() => msg.classList.add("hidden"), 2500);
-      renderAll();
-    }
-
-    function addParticipant(e) {
-      e.preventDefault();
-      const name = document.getElementById("new-p-name").value.trim();
-      const dusun = document.getElementById("new-p-dusun").value.trim();
-      const desc = document.getElementById("new-p-desc").value.trim();
-      const nextOrder = participants.reduce((m, p) => Math.max(m, Number(p.order_number) || 0), 0) + 1;
-
-      participants.push({
-        id: "p-" + Date.now(),
-        order_number: nextOrder,
-        name,
-        dusun_name: dusun,
-        description: desc || "Peserta Karnaval Gema Takbir 1448 H.",
-        votes: 0,
-      });
-      localStorage.setItem(STORAGE_KEYS.participants, JSON.stringify(participants));
-      e.target.reset();
-      activityLogs.unshift({ time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB", action: `Menambah peserta: ${name} (${dusun})` });
-      renderAll();
-    }
-
-    function deleteParticipant(id) {
-      if (!confirm("Hapus peserta ini dari daftar?")) return;
-      participants = participants.filter((p) => String(p.id) !== String(id));
-      localStorage.setItem(STORAGE_KEYS.participants, JSON.stringify(participants));
-      renderAll();
-    }
-
-    function renderVotersTable() {
+    function renderVoters() {
       const q = (document.getElementById("voter-search").value || "").toLowerCase();
-      const localVotes = readLocal(STORAGE_KEYS.votes, []);
-      const filtered = localVotes.filter((v) =>
+      const votes = readLocal(KEYS.votes, []).filter((v) =>
         (v.full_name || "").toLowerCase().includes(q) ||
-        (v.email || "").toLowerCase().includes(q) ||
-        (v.origin_dusun || "").toLowerCase().includes(q)
+        (v.address || "").toLowerCase().includes(q) ||
+        (v.participant_name || "").toLowerCase().includes(q) ||
+        (v.dusun_name || "").toLowerCase().includes(q)
       );
-      const tbody = document.getElementById("voters-tbody");
-      if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-xs text-ivory-200/55">Belum ada suara baru masuk dari formulir pratinjau index.html.</td></tr>';
+      const tb = document.getElementById("voters-tbody");
+      if (votes.length === 0) {
+        tb.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-xs text-ivory-200/55">Belum ada suara masuk.</td></tr>';
         return;
       }
-      tbody.innerHTML = filtered.map((v) => `
+      tb.innerHTML = votes.slice().reverse().map((v) => `
         <tr>
-          <td class="py-3 pr-4 text-ivory-50 font-medium">${escapeHtml(v.full_name)}</td>
-          <td class="py-3 pr-4 text-ivory-200/75">${escapeHtml(v.email)}</td>
-          <td class="py-3 pr-4 text-emerald-400">${escapeHtml(v.origin_dusun)}</td>
+          <td class="py-3 pr-4 font-semibold">${esc(v.full_name)}</td>
+          <td class="py-3 pr-4 text-ivory-200/80">${esc(v.address)}</td>
+          <td class="py-3 pr-4"><span class="text-gold-300 font-medium">${esc(v.participant_name)}</span><div class="text-xs text-emerald-400">${esc(v.dusun_name)}</div></td>
           <td class="py-3 text-xs text-ivory-200/60">${new Date(v.created_at).toLocaleString("id-ID")}</td>
         </tr>`).join("");
     }
 
     function renderCharts(ranked) {
-      const labels = ranked.map((p) => p.dusun_name.replace("Dusun ", ""));
-      const values = ranked.map((p) => p.total_votes);
-      const colors = ["#d4af37", "#10b981", "#f4d03f", "#059669", "#b89022", "#34d399", "#e5c158"];
+      const labels = ranked.map((r) => r.dusun_name.replace("Dusun ", ""));
+      const data = ranked.map((r) => r.total_votes);
+      const colors = ["#d4af37", "#10b981", "#f4d03f", "#059669", "#b89022", "#34d399"];
 
-      if (barChartInstance) barChartInstance.destroy();
-      barChartInstance = new Chart(document.getElementById("barVotesChart"), {
+      if (barChart) barChart.destroy();
+      barChart = new Chart(document.getElementById("barChart"), {
         type: "bar",
-        data: { labels, datasets: [{ data: values, backgroundColor: colors, borderRadius: 8, borderSkipped: false }] },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: "#cbd5e1", font: { size: 11 } }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: "#94a3b8" }, grid: { color: "rgba(212,175,55,0.12)" } },
-          },
-        },
+        data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 8 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: "#cbd5e1" } }, y: { beginAtZero: true, ticks: { color: "#94a3b8", precision: 0 } } } },
       });
-
-      if (doughnutChartInstance) doughnutChartInstance.destroy();
-      doughnutChartInstance = new Chart(document.getElementById("doughnutVotesChart"), {
+      if (pieChart) pieChart.destroy();
+      pieChart = new Chart(document.getElementById("pieChart"), {
         type: "doughnut",
-        data: { labels, datasets: [{ data: values, backgroundColor: colors, borderColor: "#070e1b", borderWidth: 3 }] },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: "60%",
-          plugins: { legend: { position: "bottom", labels: { color: "#e2e8f0", boxWidth: 10, font: { size: 11 } } } },
-        },
+        data: { labels, datasets: [{ data, backgroundColor: colors, borderColor: "#070e1b", borderWidth: 2 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { color: "#e2e8f0", boxWidth: 10 } } } },
       });
     }
 
-    function updateVotingStatusUI() {
-      const btn = document.getElementById("toggle-voting-btn");
-      const kpiText = document.getElementById("kpi-status-text");
-      const badge = document.getElementById("topbar-status-badge");
-      if (isVotingOpen) {
-        btn.textContent = "TUTUP VOTING";
-        btn.className = "px-5 py-2.5 rounded-full text-xs font-display font-bold bg-rose-600 text-white hover:bg-rose-500 transition";
-        kpiText.textContent = "AKTIF";
-        kpiText.className = "mt-2 font-display font-extrabold text-xl sm:text-2xl text-emerald-300";
-        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Voting Aktif';
-        badge.className = "hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-900/70 border border-emerald-500/40 text-emerald-300 text-xs font-semibold";
-      } else {
-        btn.textContent = "BUKA VOTING";
-        btn.className = "px-5 py-2.5 rounded-full text-xs font-display font-bold bg-emerald-600 text-white hover:bg-emerald-500 transition";
-        kpiText.textContent = "DITUTUP";
-        kpiText.className = "mt-2 font-display font-extrabold text-xl sm:text-2xl text-rose-400";
-        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-400"></span> Voting Ditutup';
-        badge.className = "hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-rose-950/80 border border-rose-500/40 text-rose-300 text-xs font-semibold";
-      }
-    }
-
-    function toggleVotingStatus() {
-      isVotingOpen = !isVotingOpen;
-      localStorage.setItem(STORAGE_KEYS.votingOpen, JSON.stringify(isVotingOpen));
-      activityLogs.unshift({
-        time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB",
-        action: isVotingOpen ? "Membuka sesi voting" : "Menutup sesi voting",
+    function addParticipant(e) {
+      e.preventDefault();
+      const participants = readLocal(KEYS.participants, DEFAULT_PARTICIPANTS);
+      const next = participants.reduce((m, p) => Math.max(m, Number(p.order_number) || 0), 0) + 1;
+      participants.push({
+        id: "p-" + Date.now(),
+        order_number: next,
+        name: document.getElementById("new-p-name").value.trim(),
+        dusun_name: document.getElementById("new-p-dusun").value.trim(),
+        description: "Peserta Karnaval Gema Takbir 1448 H.",
       });
+      localStorage.setItem(KEYS.participants, JSON.stringify(participants));
+      e.target.reset();
       renderAll();
     }
 
-    function switchTab(tabId) {
-      const titles = {
-        overview: "Dashboard Utama",
-        participants: "Data Peserta / Dusun",
-        voters: "Data Pemilih",
-        results: "Hasil & Data Voting",
-        cms: "Pengaturan Website (CMS)",
-        "voting-settings": "Pengaturan Voting",
-        logs: "Log Aktivitas",
-        export: "Backup & Ekspor Data",
-      };
+    function deleteParticipant(id) {
+      const participants = readLocal(KEYS.participants, DEFAULT_PARTICIPANTS).filter((p) => String(p.id) !== String(id));
+      localStorage.setItem(KEYS.participants, JSON.stringify(participants));
+      renderAll();
+    }
+
+    function saveCMS(e) {
+      e.preventDefault();
+      const prev = readLocal(KEYS.settings, {});
+      localStorage.setItem(KEYS.settings, JSON.stringify({
+        ...prev,
+        event_title: document.getElementById("cms-title").value.trim(),
+        organizer_name: document.getElementById("cms-organizer").value.trim(),
+        slogan: document.getElementById("cms-slogan").value.trim(),
+      }));
+      const msg = document.getElementById("cms-saved");
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2000);
+    }
+
+    function toggleVoting() {
+      const cur = Boolean(readLocal(KEYS.votingOpen, true));
+      localStorage.setItem(KEYS.votingOpen, JSON.stringify(!cur));
+      renderAll();
+    }
+
+    function exportVotersCSV() {
+      const votes = readLocal(KEYS.votes, []);
+      const rows = [["Nama Lengkap", "Alamat", "Pilihan Kafilah", "Dusun", "Waktu"], ...votes.map((v) => [v.full_name, v.address, v.participant_name, v.dusun_name, v.created_at])];
+      const csv = rows.map((r) => r.map((x) => `"${String(x || "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "data-pemilih-karnaval-1448H.csv";
+      a.click();
+    }
+
+    function switchTab(id) {
+      const titles = { overview: "Dashboard & Grafik", voters: "Data Pemilih", participants: "Kelola Peserta", cms: "Pengaturan Website", control: "Buka / Tutup Voting" };
       document.querySelectorAll(".tab-panel").forEach((el) => el.classList.add("hidden"));
-      document.getElementById(`tab-${tabId}`).classList.remove("hidden");
-      document.querySelectorAll(".nav-item").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabId));
-      document.getElementById("page-title").textContent = titles[tabId] || "Dashboard Admin";
+      document.getElementById(`tab-${id}`).classList.remove("hidden");
+      document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.tab === id));
+      document.getElementById("page-title").textContent = titles[id];
       toggleSidebar(false);
     }
 
@@ -726,29 +344,7 @@
       document.getElementById("sidebar-backdrop").classList.toggle("hidden", !open);
     }
 
-    function exportResultsCSV() {
-      const ranked = getSortedResults();
-      const rows = [
-        ["Peringkat", "No Urut", "Nama Kafilah", "Dusun", "Total Suara", "Persentase (%)"],
-        ...ranked.map((r) => [r.rank, r.order_number, r.name, r.dusun_name, r.total_votes, r.pct]),
-      ];
-      const csv = rows.map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "hasil-voting-karnaval-gema-takbir-1448H.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    window.addEventListener("storage", () => {
-      siteSettings = readLocal(STORAGE_KEYS.settings, { ...DEFAULT_SETTINGS });
-      participants = readLocal(STORAGE_KEYS.participants, [...DEFAULT_PARTICIPANTS]);
-      isVotingOpen = Boolean(readLocal(STORAGE_KEYS.votingOpen, true));
-      renderAll();
-    });
-
+    window.addEventListener("storage", renderAll);
     renderAll();
   </script>
 </body>
