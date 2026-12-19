@@ -46,4 +46,382 @@
       border: 1px solid rgba(212, 175, 55, 0.24);
     }
     .gold-gradient-text {
-      background: linear-gradient(135deg, #fcf3cf 0%, #f4d03f 45%, var(--
+      background: linear-gradient(135deg, #fcf3cf 0%, #f4d03f 45%, var(--accent-color) 80%, #b89022 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #f4d03f 0%, var(--accent-color) 55%, #b89022 100%);
+      color: #070e1b;
+      box-shadow: 0 0 24px -4px rgba(212, 175, 55, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gold-btn:hover { transform: translateY(-1px); box-shadow: 0 0 32px -2px rgba(212, 175, 55, 0.65); }
+    .gold-divider { height: 1px; background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.75) 50%, transparent 100%); }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes twinkle { 0%, 100% { opacity: 0.35; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.15); } }
+    .animate-float { animation: floatSlow 6s ease-in-out infinite; }
+    .star { animation: twinkle 3.2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="islamic-pattern min-h-screen overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-40 border-b border-gold-500/20 bg-navy-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <a href="#beranda" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-800 to-navy-900 border border-gold-500/60 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.5 3a9 9 0 1 0 8.5 11.9 7.2 7.2 0 1 1-8.5-11.9Z"/>
+            <path d="M18.2 5.2l.65 1.32 1.45.21-1.05 1.02.25 1.45-1.3-.68-1.3.68.25-1.45-1.05-1.02 1.45-.21.65-1.32Z"/>
+          </svg>
+        </div>
+        <div class="leading-tight truncate">
+          <div id="nav-organizer" class="font-display font-bold text-sm sm:text-base text-ivory-50 truncate">AMM TEGALTIRTO</div>
+          <div class="text-[10px] sm:text-[11px] text-gold-400/90 font-medium tracking-wider uppercase truncate">Gema Takbir 1448 H</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ivory-200/85">
+        <a href="#beranda" class="hover:text-gold-300 transition">Beranda</a>
+        <a href="#peserta" class="hover:text-gold-300 transition">Peserta</a>
+        <a href="#ketentuan" class="hover:text-gold-300 transition">Ketentuan</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openVoteModal()" class="gold-btn hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs sm:text-sm font-display font-bold">
+          Mulai Voting
+        </button>
+        <button onclick="toggleMobileMenu()" aria-label="Buka menu" class="md:hidden w-10 h-10 rounded-xl border border-gold-500/35 bg-navy-900/70 text-ivory-100 flex items-center justify-center">
+          <svg id="icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gold-500/20 bg-navy-950/98 px-4 py-4 space-y-2">
+      <a href="#beranda" onclick="toggleMobileMenu(false)" class="block px-4 py-2.5 rounded-xl text-sm text-ivory-100 hover:bg-emerald-900/40">Beranda</a>
+      <a href="#peserta" onclick="toggleMobileMenu(false)" class="block px-4 py-2.5 rounded-xl text-sm text-ivory-100 hover:bg-emerald-900/40">Daftar Peserta</a>
+      <a href="#ketentuan" onclick="toggleMobileMenu(false)" class="block px-4 py-2.5 rounded-xl text-sm text-ivory-100 hover:bg-emerald-900/40">Ketentuan</a>
+      <button onclick="toggleMobileMenu(false); openVoteModal();" class="gold-btn w-full py-3 rounded-xl font-display font-bold text-sm mt-2">Mulai Voting Sekarang</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="beranda" class="hero-bg relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <svg class="star absolute top-24 left-[10%] w-4 h-4 text-gold-300" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></svg>
+      <div class="animate-float absolute top-20 right-[8%] hidden sm:block opacity-80">
+        <svg class="w-24 h-24 text-gold-300 drop-shadow-[0_0_20px_rgba(212,175,55,0.6)]" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 2.5a9.5 9.5 0 1 0 9 12.6 7.6 7.6 0 1 1-9-12.6Z"/></svg>
+      </div>
+      <svg class="absolute bottom-0 inset-x-0 w-full h-28 sm:h-44 text-navy-950/90" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0,220 L0,185 L80,185 L80,150 L95,120 L110,150 L110,185 L160,185 L160,165 Q200,110 240,165 L240,185 L310,185 L310,155 L325,95 L340,155 L340,185 L430,185 L430,155 Q500,70 570,155 L570,185 L620,185 L620,145 Q720,20 820,145 L820,185 L870,185 L870,155 Q940,70 1010,155 L1010,185 L1100,185 L1100,155 L1115,95 L1130,155 L1130,185 L1200,185 L1200,165 Q1240,110 1280,165 L1280,185 L1330,185 L1330,150 L1345,120 L1360,150 L1360,185 L1440,185 L1440,220 Z"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-900/75 border border-gold-500/40 text-gold-200 text-xs sm:text-sm font-medium mb-6">
+        <span id="hero-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="hero-status-text">Voting Resmi Dibuka • Malam 1 Syawal 1448 H</span>
+      </div>
+
+      <h1 id="hero-title" class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight mb-4 gold-gradient-text">
+        KARNAVAL GEMA TAKBIR IDUL FITRI 1448 H
+      </h1>
+      <p id="hero-organizer" class="font-display text-base sm:text-2xl font-bold text-emerald-300 tracking-[0.2em] uppercase mb-5">AMM TEGALTIRTO</p>
+      <p id="hero-slogan" class="max-w-2xl mx-auto text-sm sm:text-base lg:text-lg text-ivory-200/85 leading-relaxed mb-9">
+        Menyambut Hari Kemenangan dengan Syiar, Kreativitas, dan Ukhuwah. Cukup isi nama, alamat, dan pilih kafilah favorit Anda.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <button onclick="openVoteModal()" class="gold-btn w-full sm:w-auto px-8 py-4 rounded-full font-display font-bold text-sm sm:text-base min-h-[50px]">
+          Mulai Voting Sekarang &rarr;
+        </button>
+        <a href="#peserta" class="w-full sm:w-auto px-8 py-4 rounded-full font-display font-semibold text-sm sm:text-base text-ivory-100 border border-gold-500/40 bg-navy-900/60 hover:bg-emerald-900/50 transition min-h-[50px] inline-flex items-center justify-center">
+          Lihat Daftar Peserta
+        </a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-3xl mx-auto">
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold">Waktu Pelaksanaan</div>
+          <div id="meta-date" class="mt-1 font-display font-bold text-sm sm:text-base text-ivory-50">Malam 1 Syawal 1448 H</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold">Lokasi</div>
+          <div id="meta-location" class="mt-1 font-display font-bold text-sm sm:text-base text-ivory-50">Tegaltirto, Berbah, Sleman</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold">Isian Voting</div>
+          <div class="mt-1 font-display font-bold text-sm sm:text-base text-ivory-50">Nama, Alamat &amp; Pilihan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-divider max-w-6xl mx-auto"></div>
+
+  <!-- DAFTAR PESERTA -->
+  <section id="peserta" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Daftar Kafilah</span>
+      <h2 class="font-display font-bold text-2xl sm:text-4xl text-ivory-50 mt-2">Peserta Karnaval Gema Takbir</h2>
+      <p class="text-sm sm:text-base text-ivory-200/75 mt-3">Pilih dusun atau kafilah favorit Anda. Hasil suara hanya dapat dilihat panitia hingga pengumuman resmi.</p>
+    </div>
+    <div id="participants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+  </section>
+
+  <div class="gold-divider max-w-6xl mx-auto"></div>
+
+  <!-- KETENTUAN -->
+  <section id="ketentuan" class="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+    <div class="glass-panel rounded-3xl p-6 sm:p-9">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Ketentuan Resmi</span>
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-ivory-50 mt-2 mb-5">Cara &amp; Ketentuan Voting</h2>
+      <ul class="space-y-3 text-sm sm:text-base text-ivory-200/85">
+        <li class="flex items-start gap-3"><span class="mt-2 w-2 h-2 rounded-full bg-gold-400 shrink-0"></span><span>Isi <strong>Nama Lengkap</strong>, <strong>Alamat</strong>, dan <strong>pilih salah satu kafilah/dusun</strong>.</span></li>
+        <li class="flex items-start gap-3"><span class="mt-2 w-2 h-2 rounded-full bg-gold-400 shrink-0"></span><span>Pastikan pilihan sudah benar sebelum menekan tombol <strong>Kirim Suara</strong>.</span></li>
+        <li class="flex items-start gap-3"><span class="mt-2 w-2 h-2 rounded-full bg-gold-400 shrink-0"></span><span>Hasil perolehan suara dirahasiakan dan hanya diumumkan melalui media sosial resmi AMM Tegaltirto.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-gold-500/20 bg-navy-950/95 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <div id="footer-organizer" class="font-display font-bold text-lg text-ivory-50">AMM TEGALTIRTO</div>
+          <div class="text-sm text-gold-400/90 mt-0.5">Karnaval Gema Takbir Idul Fitri 1448 H</div>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a id="footer-ig-link" href="https://instagram.com/ammtegaltirto" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full border border-gold-500/35 bg-navy-900/70 hover:bg-emerald-900/60 text-sm text-ivory-100 transition">Instagram Resmi</a>
+          <a href="admin.html" class="px-4 py-2.5 rounded-full border border-gold-500/25 bg-navy-900/50 hover:bg-navy-800 text-xs text-ivory-200/80 transition">Portal Panitia</a>
+        </div>
+      </div>
+      <div class="gold-divider my-7"></div>
+      <div class="text-center text-xs text-ivory-200/55">&copy; 1448 H / 2027 M AMM Tegaltirto.</div>
+    </div>
+  </footer>
+
+  <!-- MODAL VOTING (HANYA NAMA, ALAMAT, & PILIHAN) -->
+  <div id="vote-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-navy-950/85 backdrop-blur-sm">
+    <div class="glass-panel relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl border border-gold-500/40 max-h-[92dvh] overflow-y-auto">
+      <button onclick="closeVoteModal()" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-navy-900/80 border border-gold-500/30 text-ivory-200 hover:text-gold-300 flex items-center justify-center text-xl">&times;</button>
+
+      <div class="mb-5 pr-8">
+        <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400">Formulir Voting Resmi</div>
+        <h3 class="font-display font-bold text-xl sm:text-2xl text-ivory-50 mt-1" id="modal-title">Isi Data &amp; Pilih Kafilah</h3>
+      </div>
+
+      <!-- Voting Ditutup -->
+      <div id="voting-closed-box" class="hidden text-center py-6 space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-full bg-rose-950/80 border border-rose-500/40 flex items-center justify-center text-rose-400 text-2xl font-bold">!</div>
+        <h4 class="font-display font-bold text-xl text-ivory-50">Sesi Voting Ditutup</h4>
+        <p class="text-sm text-ivory-200/75">Saat ini sesi voting sedang ditutup oleh panitia AMM Tegaltirto.</p>
+        <button onclick="closeVoteModal()" class="gold-btn w-full py-3 rounded-xl font-display font-bold text-sm">Kembali</button>
+      </div>
+
+      <!-- Form Utama -->
+      <form id="vote-form" onsubmit="handleVoteSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-gold-300 uppercase tracking-wider mb-1.5">Nama Lengkap *</label>
+          <input type="text" id="voter-name" required minlength="2" placeholder="Masukkan nama Anda" class="w-full rounded-xl bg-navy-950/90 border border-gold-500/30 px-4 py-3 text-sm text-ivory-50 placeholder-ivory-200/35 focus:outline-none focus:border-gold-400 min-h-[46px]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gold-300 uppercase tracking-wider mb-1.5">Alamat *</label>
+          <textarea id="voter-address" required minlength="3" rows="2" placeholder="Dusun / RT / RW / Alamat lengkap" class="w-full rounded-xl bg-navy-950/90 border border-gold-500/30 px-4 py-3 text-sm text-ivory-50 placeholder-ivory-200/35 focus:outline-none focus:border-gold-400"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gold-300 uppercase tracking-wider mb-1.5">Mana yang Dipilih *</label>
+          <select id="participant-select" required class="w-full rounded-xl bg-navy-950/90 border border-gold-500/30 px-4 py-3 text-sm text-ivory-50 focus:outline-none focus:border-gold-400 min-h-[46px]"></select>
+        </div>
+
+        <button type="submit" class="gold-btn w-full py-3.5 rounded-xl font-display font-bold text-sm min-h-[48px]">
+          Kirim Suara
+        </button>
+      </form>
+
+      <!-- Sukses -->
+      <div id="vote-success" class="hidden text-center py-4 space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-900/90 border-2 border-gold-400 flex items-center justify-center">
+          <svg class="w-8 h-8 text-gold-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        </div>
+        <h4 class="font-display font-bold text-2xl text-ivory-50">Terima Kasih!</h4>
+        <div class="rounded-2xl bg-navy-950/70 border border-gold-500/20 p-4 text-sm text-left space-y-1.5">
+          <div><span class="text-ivory-200/60">Nama:</span> <strong id="success-name" class="text-ivory-50"></strong></div>
+          <div><span class="text-ivory-200/60">Alamat:</span> <strong id="success-address" class="text-ivory-50"></strong></div>
+          <div><span class="text-ivory-200/60">Pilihan:</span> <strong id="success-choice" class="text-gold-300"></strong></div>
+        </div>
+        <button onclick="closeVoteModal()" class="gold-btn w-full py-3.5 rounded-xl font-display font-bold text-sm">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      settings: "amm_cms_settings_v1",
+      participants: "amm_participants_v1",
+      votes: "amm_votes_local_v1",
+      votingOpen: "amm_voting_open_v1",
+    };
+
+    const DEFAULT_SETTINGS = {
+      event_title: "KARNAVAL GEMA TAKBIR IDUL FITRI 1448 H",
+      organizer_name: "AMM TEGALTIRTO",
+      slogan: "Menyambut Hari Kemenangan dengan Syiar, Kreativitas, dan Ukhuwah. Cukup isi nama, alamat, dan pilih kafilah favorit Anda.",
+      instagram_url: "https://instagram.com/ammtegaltirto",
+      primary_color: "#064e3b",
+      accent_color: "#d4af37",
+      event_date_label: "Malam 1 Syawal 1448 H",
+      event_location: "Tegaltirto, Berbah, Sleman",
+    };
+
+    const DEFAULT_PARTICIPANTS = [
+      { id: "p-1", order_number: 1, name: "Kafilah Al-Ikhlas", dusun_name: "Dusun Tlogowono", description: "Menampilkan gema takbir kreatif dan maskot Islami bernuansa cahaya malam kemenangan." },
+      { id: "p-2", order_number: 2, name: "Kafilah An-Nur", dusun_name: "Dusun Kaliajir", description: "Kreasi lampion arsitektur masjid dengan tabuhan bedug tradisional." },
+      { id: "p-3", order_number: 3, name: "Kafilah Al-Muttaqin", dusun_name: "Dusun Kadisono", description: "Parade obor, kaligrafi bercahaya, dan kekompakan barisan syiar." },
+      { id: "p-4", order_number: 4, name: "Kafilah Baitussalam", dusun_name: "Dusun Somokaton", description: "Harmoni takbir modern berpadu nuansa hijau zamrud dan emas." },
+    ];
+
+    let siteSettings = { ...DEFAULT_SETTINGS };
+    let participants = [...DEFAULT_PARTICIPANTS];
+    let isVotingOpen = true;
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function readLocal(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
+    }
+
+    function loadAppData() {
+      siteSettings = { ...DEFAULT_SETTINGS, ...readLocal(STORAGE_KEYS.settings, {}) };
+      participants = readLocal(STORAGE_KEYS.participants, DEFAULT_PARTICIPANTS);
+      const savedOpen = readLocal(STORAGE_KEYS.votingOpen, true);
+      isVotingOpen = typeof savedOpen === "boolean" ? savedOpen : true;
+
+      document.documentElement.style.setProperty("--primary-color", siteSettings.primary_color || "#064e3b");
+      document.documentElement.style.setProperty("--accent-color", siteSettings.accent_color || "#d4af37");
+      document.getElementById("hero-title").textContent = siteSettings.event_title;
+      document.getElementById("hero-organizer").textContent = siteSettings.organizer_name;
+      document.getElementById("nav-organizer").textContent = siteSettings.organizer_name;
+      document.getElementById("footer-organizer").textContent = siteSettings.organizer_name;
+      document.getElementById("hero-slogan").textContent = siteSettings.slogan;
+      document.getElementById("meta-date").textContent = siteSettings.event_date_label || "Malam 1 Syawal 1448 H";
+      document.getElementById("meta-location").textContent = siteSettings.event_location || "Tegaltirto, Berbah, Sleman";
+      if (siteSettings.instagram_url) document.getElementById("footer-ig-link").href = siteSettings.instagram_url;
+
+      const statusText = document.getElementById("hero-status-text");
+      const statusDot = document.getElementById("hero-status-dot");
+      if (isVotingOpen) {
+        statusText.textContent = `Voting Resmi Dibuka • ${siteSettings.event_date_label || "Malam 1 Syawal 1448 H"}`;
+        statusDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+      } else {
+        statusText.textContent = "Sesi Voting Saat Ini Ditutup";
+        statusDot.className = "w-2 h-2 rounded-full bg-rose-400";
+      }
+
+      document.getElementById("participants-grid").innerHTML = participants.map((p) => {
+        const ord = String(p.order_number || 0).padStart(2, "0");
+        return `
+          <article class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between group hover:border-gold-400/60 transition">
+            <div>
+              <div class="relative h-44 bg-gradient-to-br from-emerald-900 via-navy-800 to-navy-950 flex items-center justify-center">
+                <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-950/85 border border-gold-500/50 text-gold-300 font-display font-bold text-xs">No. Urut ${ord}</div>
+                <svg class="w-20 h-20 text-gold-400/35" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-.7 1.4-2.5 2.5-2.5 4.2 0 1 .6 1.8 1.4 2.2C7.8 9.2 5.5 11.7 5.5 15V21H18.5V15c0-3.3-2.3-5.8-5.4-6.6.8-.4 1.4-1.2 1.4-2.2C14.5 4.5 12.7 3.4 12 2z"/></svg>
+              </div>
+              <div class="p-5">
+                <div class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">${escapeHtml(p.dusun_name)}</div>
+                <h3 class="font-display font-bold text-lg text-ivory-50 mt-1">${escapeHtml(p.name)}</h3>
+                <p class="text-xs sm:text-sm text-ivory-200/75 mt-2">${escapeHtml(p.description || "")}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button onclick="openVoteModal('${escapeHtml(p.id)}')" class="w-full py-2.5 rounded-xl border border-gold-500/40 bg-navy-900/70 hover:bg-gold-500 hover:text-navy-950 font-display font-bold text-sm text-gold-300 transition min-h-[44px]">
+                Pilih Peserta Ini
+              </button>
+            </div>
+          </article>`;
+      }).join("");
+
+      document.getElementById("participant-select").innerHTML = participants
+        .map((p) => `<option value="${escapeHtml(p.id)}">No. ${String(p.order_number || 0).padStart(2, "0")} — ${escapeHtml(p.name)} (${escapeHtml(p.dusun_name)})</option>`)
+        .join("");
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById("mobile-menu");
+      const open = typeof forceState === "boolean" ? forceState : menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !open);
+      document.getElementById("icon-menu").classList.toggle("hidden", open);
+      document.getElementById("icon-close").classList.toggle("hidden", !open);
+    }
+
+    function openVoteModal(preselectedId) {
+      const modal = document.getElementById("vote-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+
+      document.getElementById("vote-success").classList.add("hidden");
+      if (!isVotingOpen) {
+        document.getElementById("vote-form").classList.add("hidden");
+        document.getElementById("voting-closed-box").classList.remove("hidden");
+        document.getElementById("modal-title").textContent = "Voting Ditutup";
+        return;
+      }
+
+      document.getElementById("voting-closed-box").classList.add("hidden");
+      document.getElementById("vote-form").classList.remove("hidden");
+      document.getElementById("modal-title").textContent = "Isi Data & Pilih Kafilah";
+      if (preselectedId) document.getElementById("participant-select").value = preselectedId;
+    }
+
+    function closeVoteModal() {
+      const modal = document.getElementById("vote-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function handleVoteSubmit(e) {
+      e.preventDefault();
+      const fullName = document.getElementById("voter-name").value.trim();
+      const address = document.getElementById("voter-address").value.trim();
+      const pId = document.getElementById("participant-select").value;
+      const p = participants.find((item) => String(item.id) === String(pId)) || participants[0];
+
+      const votes = readLocal(STORAGE_KEYS.votes, []);
+      votes.push({
+        full_name: fullName,
+        address: address,
+        participant_id: p.id,
+        participant_name: p.name,
+        dusun_name: p.dusun_name,
+        created_at: new Date().toISOString(),
+      });
+      localStorage.setItem(STORAGE_KEYS.votes, JSON.stringify(votes));
+
+      document.getElementById("success-name").textContent = fullName;
+      document.getElementById("success-address").textContent = address;
+      document.getElementById("success-choice").textContent = `${p.name} (${p.dusun_name})`;
+
+      e.target.reset();
+      document.getElementById("vote-form").classList.add("hidden");
+      document.getElementById("vote-success").classList.remove("hidden");
+      document.getElementById("modal-title").textContent = "Suara Tercatat";
+    }
+
+    window.addEventListener("storage", loadAppData);
+    loadAppData();
+  </script>
+</body>
+</html>
