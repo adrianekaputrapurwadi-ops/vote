@@ -31,10 +31,16 @@
   <style>
     body { background-color: #070e1b; color: #f8faf9; font-family: "Inter", system-ui, sans-serif; }
     .glass-panel { background: linear-gradient(180deg, rgba(17, 32, 61, 0.78) 0%, rgba(11, 21, 40, 0.92) 100%); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.22); }
-    .gold-btn { background: linear-gradient(135deg, #f4d03f 0%, #d4af37 50%, #b89022 100%); color: #070e1b; font-weight: 700; }
+    .gold-btn { background: linear-gradient(135deg, #f4d03f 0%, #d4af37 50%, #b89022 100%); color: #070e1b; font-weight: 700; transition: opacity 0.2s; }
+    .gold-btn:hover:not(:disabled) { opacity: 0.92; }
     .nav-item.active { background: linear-gradient(90deg, rgba(6, 95, 70, 0.85) 0%, rgba(6, 78, 59, 0.25) 100%); border-left: 3px solid #d4af37; color: #f9e79f; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
-    @media print { aside, header { display: none !important; } main { margin-left: 0 !important; padding: 0 !important; } body { background: #fff !important; color: #111 !important; } }
+    @media print {
+      aside, header, .no-print { display: none !important; }
+      main { margin-left: 0 !important; padding: 0 !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .glass-panel { background: #fff !important; border: 1px solid #cbd5e1 !important; color: #111 !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex">
@@ -44,7 +50,7 @@
     <div class="p-5 border-b border-gold-500/20 flex items-center justify-between">
       <div>
         <div class="font-display font-bold text-sm text-ivory-50">AMM TEGALTIRTO</div>
-        <div class="text-[11px] text-gold-400 uppercase font-semibold">Panel Panitia</div>
+        <div class="text-[11px] text-gold-400 uppercase font-semibold">Panel Panitia Live</div>
       </div>
       <button onclick="toggleSidebar(false)" class="lg:hidden text-2xl text-ivory-200">&times;</button>
     </div>
@@ -55,24 +61,39 @@
       <button onclick="switchTab('cms')" data-tab="cms" class="nav-item w-full px-3.5 py-2.5 rounded-xl text-left">4. Pengaturan Website</button>
       <button onclick="switchTab('control')" data-tab="control" class="nav-item w-full px-3.5 py-2.5 rounded-xl text-left">5. Buka / Tutup Voting</button>
     </nav>
-    <div class="p-4 border-t border-gold-500/20">
-      <a href="index.html" class="block text-center text-xs text-gold-300 py-2 rounded-xl border border-gold-500/25">&larr; Buka Halaman Voting</a>
+    <div class="p-4 border-t border-gold-500/20 space-y-2">
+      <div id="sync-status" class="text-[11px] text-center py-1.5 px-2 rounded-lg bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 font-medium">
+        Google Sheets Aktif
+      </div>
+      <a href="index.html" class="block text-center text-xs text-gold-300 py-2 rounded-xl border border-gold-500/25 hover:bg-navy-900">&larr; Buka Halaman Voting</a>
     </div>
   </aside>
 
   <div class="flex-1 lg:ml-64 min-w-0 flex flex-col">
-    <header class="sticky top-0 z-20 border-b border-gold-500/20 bg-navy-950/90 backdrop-blur-md px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
+    <header class="sticky top-0 z-20 border-b border-gold-500/20 bg-navy-950/90 backdrop-blur-md px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
         <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl border border-gold-500/30">&#9776;</button>
-        <h1 id="page-title" class="font-display font-bold text-base sm:text-xl text-ivory-50">Dashboard &amp; Grafik</h1>
+        <div class="min-w-0">
+          <h1 id="page-title" class="font-display font-bold text-base sm:text-xl text-ivory-50 truncate">Dashboard &amp; Grafik</h1>
+          <div class="text-[11px] text-ivory-200/60 truncate">Sinkron terakhir: <span id="last-sync" class="text-gold-300">Memuat...</span></div>
+        </div>
       </div>
-      <div class="flex gap-2">
-        <button onclick="exportVotersCSV()" class="px-3 py-2 rounded-xl border border-gold-500/40 bg-navy-900 text-xs font-semibold text-gold-200">Ekspor Pemilih CSV</button>
-        <button onclick="window.print()" class="gold-btn px-3 py-2 rounded-xl text-xs hidden sm:inline-flex">Cetak</button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="refreshData(true)" id="btn-refresh" class="px-3 py-2 rounded-xl border border-emerald-500/40 bg-emerald-950/70 hover:bg-emerald-900/70 text-xs font-semibold text-emerald-300 transition">
+          &#8635; Refresh
+        </button>
+        <button onclick="exportVotersCSV()" class="px-3 py-2 rounded-xl border border-gold-500/40 bg-navy-900 hover:bg-navy-800 text-xs font-semibold text-gold-200 transition">
+          CSV
+        </button>
+        <button onclick="window.print()" class="gold-btn px-3 py-2 rounded-xl text-xs hidden sm:inline-flex">
+          Cetak
+        </button>
       </div>
     </header>
 
     <main class="p-4 sm:p-6 space-y-6 flex-1">
+      <div id="fetch-error-banner" class="hidden rounded-2xl bg-rose-950/80 border border-rose-500/40 px-4 py-3 text-xs text-rose-200"></div>
+
       <!-- OVERVIEW -->
       <section id="tab-overview" class="tab-panel space-y-6">
         <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
@@ -102,10 +123,18 @@
         </div>
 
         <div class="glass-panel rounded-3xl p-5 overflow-hidden">
-          <h2 class="font-display font-bold text-base mb-4">Peringkat Sementara</h2>
+          <h2 class="font-display font-bold text-base mb-4">Peringkat Live</h2>
           <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left min-w-[440px]">
-              <thead><tr class="border-b border-gold-500/20 text-xs text-gold-400 uppercase"><th class="py-2 pr-3">Rank</th><th class="py-2 pr-3">Kafilah / Dusun</th><th class="py-2 pr-3 text-right">Suara</th><th class="py-2 text-right">%</th></tr></thead>
+            <table class="w-full text-sm text-left min-w-[480px]">
+              <thead>
+                <tr class="border-b border-gold-500/20 text-xs text-gold-400 uppercase">
+                  <th class="py-2 pr-3">Rank</th>
+                  <th class="py-2 pr-3">Kafilah / Dusun</th>
+                  <th class="py-2 pr-3 text-right">Suara</th>
+                  <th class="py-2 pr-3 text-right">%</th>
+                  <th class="py-2 w-36">Progres</th>
+                </tr>
+              </thead>
               <tbody id="ranking-tbody" class="divide-y divide-navy-700/60"></tbody>
             </table>
           </div>
@@ -116,7 +145,10 @@
       <section id="tab-voters" class="tab-panel hidden">
         <div class="glass-panel rounded-3xl p-5 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h2 class="font-display font-bold text-lg">Data Pemilih (Nama, Alamat &amp; Pilihan)</h2>
+            <div>
+              <h2 class="font-display font-bold text-lg">Data Pemilih (Live Google Sheets)</h2>
+              <p class="text-xs text-ivory-200/60">Menampilkan seluruh suara yang masuk dari semua HP &amp; PC</p>
+            </div>
             <input id="voter-search" oninput="renderVoters()" placeholder="Cari nama, alamat, pilihan..." class="rounded-xl bg-navy-950 border border-gold-500/30 px-3.5 py-2 text-xs text-ivory-50" />
           </div>
           <div class="overflow-x-auto">
@@ -164,8 +196,8 @@
       <section id="tab-control" class="tab-panel hidden">
         <div class="glass-panel rounded-3xl p-5 max-w-xl flex items-center justify-between gap-4">
           <div>
-            <div class="font-display font-bold">Status Sesi Voting</div>
-            <div class="text-xs text-ivory-200/65">Berlaku langsung pada index.html</div>
+            <div class="font-display font-bold">Status Sesi Voting (Perangkat Ini)</div>
+            <div class="text-xs text-ivory-200/65">Berlaku pada browser lokal saat ini</div>
           </div>
           <button id="toggle-voting-btn" onclick="toggleVoting()" class="px-5 py-2.5 rounded-full text-xs font-bold bg-rose-600 text-white">TUTUP VOTING</button>
         </div>
@@ -174,10 +206,14 @@
   </div>
 
   <script>
+    // =========================================================================
+    // KONEKSI ONLINE GOOGLE APPS SCRIPT (TERINTEGRASI OTOMATIS)
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxlz0Oq7FbBBZA1QGZLssqntiBW78yikKUZIsRmVqA-AWwET1hSBLAVLuEX4Ya9Ft7r/exec";
+
     const KEYS = {
       settings: "amm_cms_settings_v1",
       participants: "amm_participants_v1",
-      votes: "amm_votes_local_v1",
       votingOpen: "amm_voting_open_v1",
     };
 
@@ -188,28 +224,82 @@
       { id: "p-4", order_number: 4, name: "Kafilah Baitussalam", dusun_name: "Dusun Somokaton", description: "Harmoni takbir modern berpadu nuansa hijau zamrud dan emas." },
     ];
 
-    let barChart = null, pieChart = null;
+    let remoteVotes = [];
+    let barChart = null;
+    let pieChart = null;
 
     function readLocal(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } }
     function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
+    function formatWaktu(val) {
+      if (!val) return "-";
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return String(val);
+      return d.toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " WIB";
+    }
+
+    async function fetchVotesFromSheets() {
+      const errBanner = document.getElementById("fetch-error-banner");
+      const statusBadge = document.getElementById("sync-status");
+      errBanner.classList.add("hidden");
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" });
+        const json = await res.json();
+        if (json.status === "ok" && Array.isArray(json.votes)) {
+          remoteVotes = json.votes;
+          statusBadge.textContent = "Google Sheets Live (" + remoteVotes.length + " suara)";
+          statusBadge.className = "text-[11px] text-center py-1.5 px-2 rounded-lg bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 font-medium";
+        } else {
+          throw new Error(json.message || "Format respons Apps Script tidak sesuai.");
+        }
+      } catch (err) {
+        errBanner.textContent = "Gagal mengambil data dari Google Sheets: " + err.message + ". Pastikan Deploy Web App disetel ke 'Anyone'.";
+        errBanner.classList.remove("hidden");
+        statusBadge.textContent = "Koneksi Terputus";
+        statusBadge.className = "text-[11px] text-center py-1.5 px-2 rounded-lg bg-rose-950/80 border border-rose-500/30 text-rose-300 font-medium";
+      }
+    }
+
+    async function refreshData(showSpin) {
+      const btn = document.getElementById("btn-refresh");
+      if (showSpin) {
+        btn.disabled = true;
+        btn.textContent = "Memuat...";
+      }
+      await fetchVotesFromSheets();
+      renderAll();
+      if (showSpin) {
+        btn.disabled = false;
+        btn.innerHTML = "&#8635; Refresh";
+      }
+    }
+
     function renderAll() {
       const participants = readLocal(KEYS.participants, DEFAULT_PARTICIPANTS);
-      const votes = readLocal(KEYS.votes, []);
       const isOpen = Boolean(readLocal(KEYS.votingOpen, true));
       const settings = readLocal(KEYS.settings, {});
 
+      // Hitung suara per peserta berdasarkan participant_id atau fallback nama kafilah
       const counts = participants.map((p) => ({
         ...p,
-        total_votes: votes.filter((v) => String(v.participant_id) === String(p.id)).length,
-      }));
-      const totalAll = counts.reduce((s, p) => s + p.total_votes, 0);
-      const ranked = [...counts].sort((a, b) => b.total_votes - a.total_votes).map((p, i) => ({
-        ...p, rank: i + 1, pct: totalAll > 0 ? ((p.total_votes / totalAll) * 100).toFixed(1) : "0.0",
+        total_votes: remoteVotes.filter((v) =>
+          String(v.participant_id) === String(p.id) ||
+          (!v.participant_id && String(v.participant_name).toLowerCase() === String(p.name).toLowerCase())
+        ).length,
       }));
 
-      document.getElementById("kpi-total-votes").textContent = totalAll;
+      const totalAll = remoteVotes.length;
+      const ranked = [...counts].sort((a, b) => b.total_votes - a.total_votes).map((p, i) => ({
+        ...p,
+        rank: i + 1,
+        pct: totalAll > 0 ? ((p.total_votes / totalAll) * 100).toFixed(1) : "0.0",
+      }));
+
+      document.getElementById("kpi-total-votes").textContent = totalAll.toLocaleString("id-ID");
       document.getElementById("kpi-total-participants").textContent = participants.length;
+      document.getElementById("last-sync").textContent = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " WIB";
+
       const st = document.getElementById("kpi-status-text");
       const btn = document.getElementById("toggle-voting-btn");
       st.textContent = isOpen ? "AKTIF" : "DITUTUP";
@@ -218,10 +308,17 @@
       btn.className = "px-5 py-2.5 rounded-full text-xs font-bold text-white " + (isOpen ? "bg-rose-600" : "bg-emerald-600");
 
       document.getElementById("ranking-tbody").innerHTML = ranked.map((r) => `
-        <tr><td class="py-2.5 pr-3 font-bold text-gold-300">#${r.rank}</td>
-        <td class="py-2.5 pr-3"><div class="font-semibold">${esc(r.name)}</div><div class="text-xs text-emerald-400">${esc(r.dusun_name)}</div></td>
-        <td class="py-2.5 pr-3 text-right font-bold tabular-nums">${r.total_votes}</td>
-        <td class="py-2.5 text-right text-gold-300 tabular-nums">${r.pct}%</td></tr>`).join("");
+        <tr>
+          <td class="py-2.5 pr-3 font-bold text-gold-300">#${r.rank}</td>
+          <td class="py-2.5 pr-3"><div class="font-semibold">${esc(r.name)}</div><div class="text-xs text-emerald-400">${esc(r.dusun_name)}</div></td>
+          <td class="py-2.5 pr-3 text-right font-bold tabular-nums">${r.total_votes}</td>
+          <td class="py-2.5 pr-3 text-right text-gold-300 tabular-nums">${r.pct}%</td>
+          <td class="py-2.5">
+            <div class="w-full h-2 rounded-full bg-navy-950 overflow-hidden border border-gold-500/20">
+              <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-gold-400" style="width:${r.pct}%"></div>
+            </div>
+          </td>
+        </tr>`).join("");
 
       document.getElementById("participants-list").innerHTML = participants.map((p) => `
         <div class="rounded-2xl bg-navy-950/75 border border-gold-500/25 p-4 flex items-center justify-between gap-2">
@@ -239,23 +336,23 @@
 
     function renderVoters() {
       const q = (document.getElementById("voter-search").value || "").toLowerCase();
-      const votes = readLocal(KEYS.votes, []).filter((v) =>
+      const filtered = remoteVotes.filter((v) =>
         (v.full_name || "").toLowerCase().includes(q) ||
         (v.address || "").toLowerCase().includes(q) ||
         (v.participant_name || "").toLowerCase().includes(q) ||
         (v.dusun_name || "").toLowerCase().includes(q)
       );
       const tb = document.getElementById("voters-tbody");
-      if (votes.length === 0) {
-        tb.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-xs text-ivory-200/55">Belum ada suara masuk.</td></tr>';
+      if (filtered.length === 0) {
+        tb.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-xs text-ivory-200/55">Belum ada suara masuk di Google Sheets.</td></tr>';
         return;
       }
-      tb.innerHTML = votes.slice().reverse().map((v) => `
+      tb.innerHTML = filtered.slice().reverse().map((v) => `
         <tr>
           <td class="py-3 pr-4 font-semibold">${esc(v.full_name)}</td>
           <td class="py-3 pr-4 text-ivory-200/80">${esc(v.address)}</td>
           <td class="py-3 pr-4"><span class="text-gold-300 font-medium">${esc(v.participant_name)}</span><div class="text-xs text-emerald-400">${esc(v.dusun_name)}</div></td>
-          <td class="py-3 text-xs text-ivory-200/60">${new Date(v.created_at).toLocaleString("id-ID")}</td>
+          <td class="py-3 text-xs text-ivory-200/60 whitespace-nowrap">${formatWaktu(v.created_at)}</td>
         </tr>`).join("");
     }
 
@@ -268,13 +365,25 @@
       barChart = new Chart(document.getElementById("barChart"), {
         type: "bar",
         data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 8 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: "#cbd5e1" } }, y: { beginAtZero: true, ticks: { color: "#94a3b8", precision: 0 } } } },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: "#cbd5e1" }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: "#94a3b8", precision: 0 }, grid: { color: "rgba(212,175,55,0.12)" } }
+          }
+        },
       });
       if (pieChart) pieChart.destroy();
       pieChart = new Chart(document.getElementById("pieChart"), {
         type: "doughnut",
         data: { labels, datasets: [{ data, backgroundColor: colors, borderColor: "#070e1b", borderWidth: 2 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { color: "#e2e8f0", boxWidth: 10 } } } },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { color: "#e2e8f0", boxWidth: 10 } } }
+        },
       });
     }
 
@@ -321,9 +430,11 @@
     }
 
     function exportVotersCSV() {
-      const votes = readLocal(KEYS.votes, []);
-      const rows = [["Nama Lengkap", "Alamat", "Pilihan Kafilah", "Dusun", "Waktu"], ...votes.map((v) => [v.full_name, v.address, v.participant_name, v.dusun_name, v.created_at])];
-      const csv = rows.map((r) => r.map((x) => `"${String(x || "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const rows = [
+        ["Waktu", "Nama Lengkap", "Alamat", "Pilihan Kafilah", "Dusun"],
+        ...remoteVotes.map((v) => [formatWaktu(v.created_at), v.full_name, v.address, v.participant_name, v.dusun_name]),
+      ];
+      const csv = "\uFEFF" + rows.map((r) => r.map((x) => `"${String(x || "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
       a.download = "data-pemilih-karnaval-1448H.csv";
@@ -344,8 +455,9 @@
       document.getElementById("sidebar-backdrop").classList.toggle("hidden", !open);
     }
 
-    window.addEventListener("storage", renderAll);
-    renderAll();
+    // Muat data awal + auto-refresh setiap 30 detik
+    refreshData(false);
+    setInterval(() => refreshData(false), 30000);
   </script>
 </body>
 </html>
