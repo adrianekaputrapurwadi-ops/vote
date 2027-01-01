@@ -244,7 +244,7 @@
       errBanner.classList.add("hidden");
 
       try {
-        const res = await fetch(https://script.google.com/macros/s/AKfycbwcYUmimLHNLuY76B8w0IAkBpLUF8tErCy-xWV0BzE-kGMJJc3c_AccUP1Z-EbHZVV9/exec + "?t=" + Date.now(), { cache: "no-store" });
+        const res = await fetch("https://script.google.com/macros/s/AKfycbwcYUmimLHNLuY76B8w0IAkBpLUF8tErCy-xWV0BzE-kGMJJc3c_AccUP1Z-EbHZVV9/exec" + "?t=" + Date.now(), { cache: "no-store" });
         const json = await res.json();
         if (json.status === "ok" && Array.isArray(json.votes)) {
           remoteVotes = json.votes;
