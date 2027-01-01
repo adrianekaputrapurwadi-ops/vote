@@ -289,10 +289,30 @@
     };
 
     const DEFAULT_PARTICIPANTS = [
-      { id: "p-1", order_number: 1, name: "Kafilah Al-Ikhlas", dusun_name: "Dusun Tlogowono", description: "Menampilkan gema takbir kreatif dan maskot Islami bernuansa cahaya malam kemenangan." },
-      { id: "p-2", order_number: 2, name: "Kafilah An-Nur", dusun_name: "Dusun Kaliajir", description: "Kreasi lampion arsitektur masjid dengan tabuhan bedug tradisional." },
-      { id: "p-3", order_number: 3, name: "Kafilah Al-Muttaqin", dusun_name: "Dusun Kadisono", description: "Parade obor, kaligrafi bercahaya, dan kekompakan barisan syiar." },
-      { id: "p-4", order_number: 4, name: "Kafilah Baitussalam", dusun_name: "Dusun Somokaton", description: "Harmoni takbir modern berpadu nuansa hijau zamrud dan emas." },
+        const DEFAULT_PARTICIPANTS = [
+      { id: "p-1", order_number: 1, name: "Masjid Al-Fath", dusun_name: "Dusun Kuncen", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Kuncen." },
+      { id: "p-2", order_number: 2, name: "Masjid Al Muttaqin", dusun_name: "Dusun Blendangan", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Blendangan." },
+      { id: "p-3", order_number: 3, name: "Masjid Sompilan", dusun_name: "Dusun Sompilan", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Sompilan." },
+      { id: "p-4", order_number: 4, name: "Masjid Asy-Syifa", dusun_name: "Dusun Berbah", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Berbah." },
+      { id: "p-5", order_number: 5, name: "Masjid Baiturrahim", dusun_name: "Dusun Semoya", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Semoya." },
+      { id: "p-6", order_number: 6, name: "Masjid Al-Huda", dusun_name: "Dusun Kadisono", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Kadisono." },
+      { id: "p-7", order_number: 7, name: "Masjid Al Hikmah", dusun_name: "Dusun Krikilan", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Krikilan." },
+      { id: "p-8", order_number: 8, name: "Masjid Al-Huda", dusun_name: "Dusun Pendem", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Pendem." },
+      { id: "p-9", order_number: 9, name: "Masjid Miftahul Falaq", dusun_name: "Dusun Sonosari", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Sonosari." },
+      { id: "p-10", order_number: 10, name: "Masjid Al-Fitrah Dardiriyah", dusun_name: "Dusun Jagalan", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Jagalan." },
+      { id: "p-11", order_number: 11, name: "Masjid Baitul Izza", dusun_name: "Dusun Sanggrahan", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Sanggrahan." },
+      { id: "p-12", order_number: 12, name: "Masjid Darma", dusun_name: "Dusun Dawung", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Dawung." },
+      { id: "p-13", order_number: 13, name: "Masjid Nurul Hidayah", dusun_name: "Dusun Tlogowono", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Tlogowono." },
+      { id: "p-14", order_number: 14, name: "Masjid An Najah", dusun_name: "Dusun Karangwetan", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Karangwetan." },
+      { id: "p-15", order_number: 15, name: "Masjid An-Nuur", dusun_name: "Dusun Tegalrejo Utara", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Tegalrejo Utara." },
+      { id: "p-16", order_number: 16, name: "Masjid Lojisari", dusun_name: "Dusun Lojisari", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Lojisari." },
+      { id: "p-17", order_number: 17, name: "Masjid Baitul Muid", dusun_name: "Dusun Candirejo", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Candirejo." },
+      { id: "p-18", order_number: 18, name: "Masjid Margoyuono", dusun_name: "Dusun Kuton", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Kuton." },
+      { id: "p-19", order_number: 19, name: "Masjid Darussalam", dusun_name: "Dusun Jomblang", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Jomblang." },
+      { id: "p-20", order_number: 20, name: "Masjid Al-Ikhlas", dusun_name: "Dusun Tegalsari", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Tegalsari." },
+      { id: "p-21", order_number: 21, name: "Masjid Al Hidayah", dusun_name: "Dusun Serut", description: "Peserta Karnaval Gema Takbir Idul Fitri 1448 H dari Dusun Serut." }
+    ];
+
     ];
 
     let siteSettings = { ...DEFAULT_SETTINGS };
